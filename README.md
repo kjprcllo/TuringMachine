@@ -33,7 +33,7 @@ quit — Exit the simulator
 
 
 ## Design Explanation
-I split the turing machine into five java classes so the parsimg, state tracking, execution, and terminal display stay separate. Before anything runs, `ProgramParser` reads the `.txt` file in two passes: first it records all `LABEL:` definitions and checks for duplicates, then it validates the uppercase commands which are `LEFT`, `RIGHT`, `WRITE`, `GOTO`, `IF`, `HALT` and makes sure every `GOTO` target label actually exists, truning each valid line into an `Instruction` object.
+I split the turing machine into five java classes so the parsing, state tracking, execution, and terminal display stay separate. Before anything runs, `ProgramParser` reads the `.txt` file in two passes: first it records all `LABEL:` definitions and checks for duplicates, then it validates the uppercase commands which are `LEFT`, `RIGHT`, `WRITE`, `GOTO`, `IF`, `HALT` and makes sure every `GOTO` target label actually exists, turning each valid line into an `Instruction` object.
 
 During execution, `MachineState` tracks the tape using a `HashMap<Integer, Character>` (so any unvisited index automatically defaults to `_`), along with the head index starting at `0`, the program counter, the step count, and the current status (`READY`, `RUNNING`, `HALTED`, `LIMITED REACHED`, or `ERROR`), `ExecutionEngine` runs one instruction per `step` or loops during `run`, stopping with the `ERROR` if the head tries to move `LEFT` at index `0` or falls past the final instruction, `HALTED` when `HALT` runs (even on the exact final step limit), or `LIMIT REACHED` if the step limit is hit first. `Main` handles the terminal prompts, `reset`, and printing the tape view.
 
