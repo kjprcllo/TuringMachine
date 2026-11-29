@@ -7,7 +7,7 @@
 1. Unzip the .zip file and open a terminal inside the project directory  
 2. Verify the `java` and `.txt` files are in the folder  
 3. Compile all Java files: `javac *.java`  
-4. Use java Main to run the simulator    
+4. Use `java Main` to run the simulator    
 
 ## Controls
 step — Execute one step/instruction at a time.  
