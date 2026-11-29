@@ -5,7 +5,7 @@ public class Main {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        System.out.println("===Tape Turing Machine===");
+        System.out.println("===Turing Machine===");
 
         ProgramParser.ParseResult parsed = null;
         while (parsed == null) {
