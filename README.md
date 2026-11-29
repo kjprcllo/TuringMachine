@@ -27,7 +27,7 @@ quit — Exit the simulator
 * **Input tape:** Entered as a single string of non-whitespace characters (or left empty for an all-blank tape)  
 
 ## Known Limitations
-* The tape is bounded on the left at index `0`; executing `LEFT` at index `0` stops execution with `ERROR`  
+* The tape begins at index `0`; executing `LEFT` at index `0` keeps the head at index `0` and counts as one step  
 * Step limits must be an integer between `1` and `10000` (default `10000`)  
 * Initial input tapes cannot contain spaces or whitespace characters  
 
@@ -45,7 +45,7 @@ During execution, `MachineState` tracks the tape using a `HashMap<Integer, Chara
 | 3 | `sample_append.txt` | `101` | 12 | `HALTED` at 12 / 12 steps (halts cleanly on exact final step) | PASS |
 | 4 | `test_flip.txt` | `101` | 10000 | `HALTED` in 15 steps, final tape `010`, head at index 2 | PASS |
 | 5 | `test_loop.txt` | `10` | 5 | Stops with `LIMIT REACHED` at 5 / 5 steps | PASS |
-| 6 | `test_left_bounds.txt` | `10` | 10000 | Stops on step 1 with `ERROR` (cannot move `LEFT` at index 0) | PASS |
+| 6 | `test_left_bounds.txt` | `10` | 10000 | Stays at index 0 on `LEFT`, then `HALTED` in 2 steps (`head` at 0, tape `10`) | PASS |
 | 7 | `test_fall_off.txt` | `10` | 10000 | Stops with `ERROR` when `pc` falls past the final instruction | PASS |
 | 8 | `test_immediate_halt.txt` | `10` | 10000 | `HALTED` immediately after step 1, head stays at index 0 | PASS |
 | 9 | `test_erase_and_case.txt` | `aA` | 10000 | `'a'` does not match `IF A` (case-sensitive); writes `_` without shifting `'A'`, then writes `#` -> `_#` | PASS |
