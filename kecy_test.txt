@@ -1,0 +1,2 @@
+IF _ GOTO case GOTO
+case: WRITE 1
